@@ -92,6 +92,13 @@ th.t{width:76px}
 .bs div{padding:12px 14px;border-radius:14px;background:#1e2225;border:1px solid #2e3438}
 .bs small{display:block;color:#a3a9ae;font-size:12px}
 .bs b{font-size:22px}
+.pgl{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.pgl span{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:10px;font-weight:700;font-size:14px;color:#0f1214}
+.pgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.pgc{padding:14px;border:1px solid #2e3438;border-radius:24px;background:radial-gradient(120% 120% at 20% 0%,#23282c,#1a1d20);scroll-margin-top:16px}
+.pgc svg{width:100%;height:auto;display:block}
+.pgc.hl{border-color:var(--g)}
+.pgc small{display:block;margin-top:6px;text-align:center;color:#a3a9ae;font-size:13px}
 .rgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
 .rgc{padding:12px;border:1px solid #2e3438;border-radius:20px;background:radial-gradient(120% 120% at 20% 0%,#23282c,#1a1d20);cursor:pointer;text-align:center;color:inherit;font:inherit}
 .rgc:hover{border-color:var(--g)}
@@ -269,6 +276,21 @@ function ringSvg(q,a,st,nowMin,isToday,full){
   h+='<text x="200" y="'+(full?196:214)+'" fill="#e4e6e8" font-size="'+(full?44:60)+'" font-weight="800" text-anchor="middle">'+q+'</text>';
   if(full)h+='<circle cx="'+(200-4*ST[st].length)+'" cy="224" r="6" fill="'+COL[st]+'"/><text x="'+(200+8)+'" y="229" fill="'+COL[st]+'" font-size="16" font-weight="700" text-anchor="middle">'+ST[st]+'</text>';
   return h+'</svg>'}
+function seg24(i,R,r){
+  var g=0.016,a0=i/24*6.283185-1.570796+g,a1=(i+1)/24*6.283185-1.570796-g;
+  return"M"+ptp(200,200,R,a0)+"A"+R+" "+R+" 0 0 1 "+ptp(200,200,R,a1)+"L"+ptp(200,200,r,a1)+"A"+r+" "+r+" 0 0 0 "+ptp(200,200,r,a0)+"Z"}
+function hourSt(a,h){var x=a[h*2],y=a[h*2+1];if(x===2||y===2)return 2;if(x===3||y===3)return 3;if(x===0&&y===0)return 0;return 1}
+function posterSvg(q,a,st,nowMin,isToday,ds){
+  var h='<svg viewBox="0 0 400 400" role="img" aria-label="Черга '+q+'"><circle cx="200" cy="200" r="194" fill="none" stroke="#3a4045" stroke-width="6"/>',i,c,m,p;
+  for(i=0;i<24;i++){
+    c=a?hourSt(a,i):0;m=a?COL[c]:"#2e3438";
+    var cur=isToday&&Math.floor(nowMin/60)===i,past=isToday&&i*60+60<=nowMin;
+    h+='<path d="'+seg24(i,184,122)+'" fill="'+m+'" stroke="'+(cur?"#e4e6e8":m)+'" stroke-width="'+(cur?4:2)+'" stroke-linejoin="round" opacity="'+(past?.4:1)+'"><title>'+pad(i)+":00–"+pad(i+1)+":00 "+ST[c]+'</title></path>';
+    p=ptp(200,200,153,(i+.5)/24*6.283185-1.570796).split(" ");
+    h+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="14" fill="#0f1214" opacity=".28"/><text x="'+p[0]+'" y="'+(parseFloat(p[1])+5)+'" fill="#fff" font-size="15" font-weight="600" text-anchor="middle" opacity="'+(past?.6:1)+'">'+pad(i)+'</text>'}
+  h+='<text x="200" y="168" fill="#e4e6e8" font-size="44" font-weight="600" text-anchor="middle">'+ds+'</text><text x="200" y="214" fill="#e4e6e8" font-size="34" font-weight="600" text-anchor="middle">Черга</text><text x="200" y="254" fill="#e4e6e8" font-size="34" font-weight="600" text-anchor="middle">'+q+'</text>';
+  if(isToday&&st)h+='<circle cx="200" cy="282" r="6" fill="'+COL[st]+'"/><text x="200" y="306" fill="'+COL[st]+'" font-size="13" font-weight="700" text-anchor="middle">'+ST[st]+'</text>';
+  return h+'</svg>'}
 function qinfo(r,q,d,now,ch){
   var a=slots(findDay(r.schedule[q],d)),na=slots(findDay(r.schedule[q],now)),cur=now.getHours()*2+(now.getMinutes()>=30?1:0),st=na?na[cur]:0;
   return{a:a,st:st,cur:cur}}
@@ -285,16 +307,11 @@ function renderView(r,qs,d,now,ch,isToday){
   tw.style.display="none";ml.style.display="none";vw.style.display="block";
   var nm=now.getHours()*60+now.getMinutes(),h="";
   if(view==="ring"){
-    if(qs.indexOf(selQ)<0)selQ=qs[0];
-    h+='<div class="qch">';
-    qs.forEach(function(q){var f=qinfo(r,q,d,now,ch);h+='<button type="button" data-q="'+q+'" aria-pressed="'+(q===selQ)+'"><i class="dot" style="background:'+COL[f.st]+'"></i>'+q+'</button>'});
-    h+='</div>';
-    var f=qinfo(r,selQ,d,now,ch),a=f.a;
-    h+='<div class="big">'+ringSvg(selQ,a,f.st,nm,isToday,true)+'<div class="bi"><h2>Черга '+selQ+'</h2>';
-    if(isToday)h+='<div class="bst"><i style="background:'+COL[f.st]+'"></i>'+ST[f.st]+'</div><p>'+nextInfo(a,f.cur,true)+'</p>';
-    if(a)h+='<div class="bs"><div><small>Світло є</small><b style="color:#5ccf92">'+cnt(a,1)+' год</b></div><div><small>Немає</small><b style="color:#ea7173">'+cnt(a,2)+' год</b></div><div><small>Можливо</small><b style="color:#eaa24f">'+cnt(a,3)+' год</b></div></div>';
-    else h+='<p>Даних на цей день ще немає.</p>';
-    h+='</div></div>'}
+    var ds=pad(d.getDate())+"."+pad(d.getMonth()+1);
+    h+='<div class="pgl"><span style="background:'+COL[1]+'">Світло є</span><span style="background:'+COL[2]+'">Світла немає</span><span style="background:'+COL[3]+'">Можливе відключення</span></div><div class="pgs">';
+    qs.forEach(function(q){var f=qinfo(r,q,d,now,ch);
+      h+='<div class="pgc" id="pq-'+q+'">'+posterSvg(q,f.a,f.st,nm,isToday,ds)+'<small>'+(f.a?'<span style="color:#5ccf92">'+cnt(f.a,1)+'</span> · <span style="color:#ea7173">'+cnt(f.a,2)+'</span> · <span style="color:#eaa24f">'+cnt(f.a,3)+'</span> год':'даних на цей день ще немає')+'</small></div>'});
+    h+='</div>'}
   else if(view==="rings"){
     h+='<div class="rgs">';
     qs.forEach(function(q){var f=qinfo(r,q,d,now,ch);
@@ -346,7 +363,7 @@ function load(){
     e.textContent="Живе оновлення тут недоступне: показано збережений знімок графіка.";e.style.display="block";
   }).then(function(){$("rf").disabled=false;$("rf").textContent="Оновити"})}
 $("vws").onclick=function(e){var b=e.target.closest("button");if(!b)return;view=b.getAttribute("data-v");try{localStorage.setItem("pt_view",view)}catch(x){}render()};
-$("vw").onclick=function(e){var b=e.target.closest("button[data-q]");if(!b)return;selQ=b.getAttribute("data-q");try{localStorage.setItem("pt_q",selQ)}catch(x){}if(view==="rings"){view="ring";try{localStorage.setItem("pt_view",view)}catch(x){}}render()};
+$("vw").onclick=function(e){var b=e.target.closest("button[data-q]");if(!b)return;selQ=b.getAttribute("data-q");try{localStorage.setItem("pt_q",selQ)}catch(x){}if(view==="rings"){view="ring";try{localStorage.setItem("pt_view",view)}catch(x){}}render();var el=$("pq-"+selQ);if(el){el.classList.add("hl");el.scrollIntoView({block:"center"})}};
 $("reg").onchange=function(){try{localStorage.setItem("pt_reg",$("reg").value)}catch(e){}render()};
 
 $("d0").onclick=$("prev").onclick=function(){day=0;render()};
