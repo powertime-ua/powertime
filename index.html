@@ -53,15 +53,18 @@ select{min-height:46px;min-width:230px;background:#1e2225;color:#e4e6e8;border:1
 .tw{overflow-x:auto;border:1px solid #2e3438;border-radius:20px;background:#1a1d20}
 table{border-collapse:separate;border-spacing:0;width:100%;min-width:1000px;table-layout:fixed;font-size:13px}
 th,td{padding:0;text-align:center;border-bottom:1px solid var(--line)}
-thead th{height:44px;color:#a3a9ae;font-weight:600;font-size:clamp(12px,1vw,15px);border-bottom:1px solid #3a4045}
-thead th.cur{color:#e4e6e8}
+thead th{height:58px;color:#c4c9cd;font-weight:700;font-size:clamp(15px,1.25vw,19px);line-height:1.1;border-bottom:1px solid #3a4045}
+thead th.cur{color:#fff}
+thead th small{display:flex;justify-content:space-around;margin-top:5px;font-size:11px;font-weight:600;color:#8d949a}
+thead th small b{font-weight:600}
 th.q,td.q{position:sticky;left:0;z-index:2;background:#1a1d20;text-align:left;padding:0 14px;width:110px;border-right:1px solid #3a4045;font-weight:700;font-size:15px}
 td.q span{display:inline-flex;align-items:center;gap:8px}
 .dot{width:10px;height:10px;border-radius:50%;display:inline-block}
 td.h{height:clamp(46px,6.2vh,64px);position:relative}
 td.h div{position:absolute;inset:0;display:flex}
-td.h i{flex:1 1 0;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700;font-size:clamp(13px,1.1vw,17px);color:#15181a;opacity:.92}
+td.h i{flex:1 1 0;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700;font-size:clamp(15px,1.3vw,20px);color:#15181a;opacity:.92}
 td.h.past i{color:#8d949a}
+td.h i+i{box-shadow:inset 1px 0 0 rgba(21,24,26,.55)}
 td.h.past i{opacity:.28}
 td.h.cur{box-shadow:inset 2px 0 0 #e4e6e8,inset -2px 0 0 #e4e6e8}
 tr:last-child td{border-bottom:0}
@@ -119,10 +122,11 @@ th.t{width:76px}
 .brx b{display:flex;align-items:center;gap:8px;font-size:15px}
 .brb{position:relative;display:flex;gap:2px;height:30px}
 .brb i{flex:1 1 0;border-radius:4px}
+.brb i:nth-child(odd):not(:first-child){margin-left:3px}
 .brb u{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;background:#e4e6e8;border-radius:2px;text-decoration:none}
 .brt{font-size:13px;color:#a3a9ae;text-align:right}
 .brt em{font-style:normal;font-weight:700}
-.bax{display:grid;grid-template-columns:72px 1fr 130px;gap:14px;font-size:12px;color:#a3a9ae}
+.bax{display:grid;grid-template-columns:72px 1fr 130px;gap:14px;font-size:14px;font-weight:600;color:#c4c9cd}
 .bax div{display:flex;justify-content:space-between}
 @media(max-width:900px){.big{grid-template-columns:1fr;padding:16px}}
 @media(max-width:640px){.days.vw button{flex:1 1 auto;padding:0 8px;font-size:14px}.brx,.bax{grid-template-columns:54px 1fr}.brt{display:none}.bax div:last-child{display:none}.rgs{grid-template-columns:repeat(2,1fr)}.bs b{font-size:18px}}
@@ -145,8 +149,9 @@ body{overflow-x:hidden}
 .mqh em{font-style:normal;font-weight:700}
 .mqb{position:relative;display:flex;height:22px;border-radius:6px;overflow:hidden;background:#23272a}
 .mqb i{flex:1 1 0}
+.mqb i:nth-child(odd):not(:first-child){margin-left:2px}
 .mqb u{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:#e4e6e8;text-decoration:none}
-.mqa{display:flex;justify-content:space-between;padding:10px 14px 12px;font-size:11px;color:#a3a9ae;border-top:1px solid var(--line)}
+.mqa{display:flex;justify-content:space-between;padding:10px 14px 12px;font-size:13px;font-weight:600;color:#a3a9ae;border-top:1px solid var(--line)}
 @media(max-width:900px){.wrap{padding:18px clamp(12px,3vw,24px) 48px}.get{padding:22px}}
 @media(max-width:640px){
 .wrap{padding:14px 12px 40px}
@@ -243,7 +248,7 @@ function render(){
   var t1=new Date(now.getTime()+864e5);$("d1").textContent="Завтра "+pad(t1.getDate())+"."+pad(t1.getMonth()+1);
   $("warn").style.display=r.emergency?"block":"none";
   var qs=Object.keys(r.schedule||{}).sort(qsort),h='<thead><tr><th class="q" style="text-align:left;padding:0 14px">Черга</th>',i;
-  for(i=0;i<24;i++)h+='<th'+(isToday&&i===ch?' class="cur"':'')+'>'+pad(i)+'</th>';
+  for(i=0;i<24;i++)h+='<th'+(isToday&&i===ch?' class="cur"':'')+'>'+pad(i)+'<small><b>00</b><b>30</b></small></th>';
   h+='<th class="t" style="color:#5ccf92">є</th><th class="t" style="color:#ea7173">немає</th><th class="t" style="color:#eaa24f">можл.</th></tr></thead><tbody>';
   var ml="";
   qs.forEach(function(q){
@@ -252,15 +257,15 @@ function render(){
     for(i=0;i<24;i++){
       var past=isToday&&i<ch,c=(isToday&&i===ch)?" cur":"";
       var x=a?a[i*2]:0,y=a?a[i*2+1]:0;
-      h+='<td class="h'+(past?' past':'')+c+'"><div>'+(x===y?'<i style="background:'+COL[x]+'">'+MK[x]+'</i>':'<i style="background:'+COL[x]+';font-size:11px">'+MK[x]+'</i><i style="background:'+COL[y]+';font-size:11px">'+MK[y]+'</i>')+'</div></td>'}
+      h+='<td class="h'+(past?' past':'')+c+'"><div>'+(x===y?'<i title="'+hm(i*60)+'\u2013'+hm(i*60+60)+' '+ST[x]+'" style="background:'+COL[x]+'">'+MK[x]+'</i>':'<i title="'+hm(i*60)+'\u2013'+hm(i*60+30)+' '+ST[x]+'" style="background:'+COL[x]+';font-size:13px">'+MK[x]+'</i><i title="'+hm(i*60+30)+'\u2013'+hm(i*60+60)+' '+ST[y]+'" style="background:'+COL[y]+';font-size:13px">'+MK[y]+'</i>')+'</div></td>'}
     if(a){h+='<td class="t a">'+(cnt(a,1))+'</td><td class="t b">'+cnt(a,2)+'</td><td class="t c">'+cnt(a,3)+'</td>'}
     else h+='<td class="t" colspan="3" style="color:#a3a9ae;font-weight:500">даних ще немає</td>';
     h+='</tr>';
     ml+='<div class="mq"><div class="mqh"><span class="dot" style="background:'+COL[state]+'"></span><b>'+q+'</b>'+(a?'<small><em style="color:#5ccf92">'+cnt(a,1)+'</em> · <em style="color:#ea7173">'+cnt(a,2)+'</em> · <em style="color:#eaa24f">'+cnt(a,3)+'</em></small>':'<small>даних ще немає</small>')+'</div>';
-    if(a){ml+='<div class="mqb">';for(i=0;i<48;i++)ml+='<i style="background:'+COL[a[i]]+(isToday&&i<ch*2?';opacity:.35':'')+'"></i>';if(isToday)ml+='<u style="left:'+((now.getHours()*60+now.getMinutes())/14.4).toFixed(2)+'%"></u>';ml+='</div>'}
+    if(a){ml+='<div class="mqb">';for(i=0;i<48;i++)ml+='<i title="'+hm(i*30)+'\u2013'+hm(i*30+30)+' '+ST[a[i]]+'" style="background:'+COL[a[i]]+(isToday&&i<ch*2?';opacity:.35':'')+'"></i>';if(isToday)ml+='<u style="left:'+((now.getHours()*60+now.getMinutes())/14.4).toFixed(2)+'%"></u>';ml+='</div>'}
     ml+='</div>'});
   $("tb").innerHTML=h+'</tbody>';
-  $("ml").innerHTML=ml+'<div class="mqa"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>';
+  $("ml").innerHTML=ml+'<div class="mqa"><span>00</span><span>03</span><span>06</span><span>09</span><span>12</span><span>15</span><span>18</span><span>21</span><span>24</span></div>';
   renderView(r,qs,d,now,ch,isToday);
   var tw=document.querySelector(".tw"),cc=document.querySelector("#tb th.cur");
   if(tw&&cc&&tw.scrollWidth>tw.clientWidth)tw.scrollLeft=Math.max(0,cc.offsetLeft-tw.clientWidth/2+cc.offsetWidth/2)}
@@ -288,18 +293,19 @@ function ringSvg(q,a,st,nowMin,isToday,full){
   if(full)h+='<circle cx="'+(200-4*ST[st].length)+'" cy="224" r="6" fill="'+COL[st]+'"/><text x="'+(200+8)+'" y="229" fill="'+COL[st]+'" font-size="16" font-weight="700" text-anchor="middle">'+ST[st]+'</text>';
   return h+'</svg>'}
 var EXP=null;
-function seg24(i,R,r){
-  var g=0.016,a0=i/24*6.283185-1.570796+g,a1=(i+1)/24*6.283185-1.570796-g;
+function seg24(i,R,r,n){
+  n=n||24;var g=n===48?0.01:0.016,a0=i/n*6.283185-1.570796+g,a1=(i+1)/n*6.283185-1.570796-g;
   return"M"+ptp(200,200,R,a0)+"A"+R+" "+R+" 0 0 1 "+ptp(200,200,R,a1)+"L"+ptp(200,200,r,a1)+"A"+r+" "+r+" 0 0 0 "+ptp(200,200,r,a0)+"Z"}
 function hourSt(a,h){var x=a[h*2],y=a[h*2+1];if(x===2||y===2)return 2;if(x===3||y===3)return 3;if(x===0&&y===0)return 0;return 1}
 function posterSvg(q,a,st,nowMin,isToday,ds){
   var h='<svg viewBox="0 0 400 400" role="img" aria-label="Черга '+q+'"><circle cx="200" cy="200" r="194" fill="none" stroke="#3a4045" stroke-width="6"/>',i,c,m,p;
   for(i=0;i<24;i++){
     c=a?hourSt(a,i):0;m=a?COL[c]:"#2e3438";
-    var cur=isToday&&Math.floor(nowMin/60)===i,past=isToday&&i*60+60<=nowMin;
-    h+='<path d="'+seg24(i,184,122)+'" fill="'+m+'" stroke="'+(cur?"#e4e6e8":m)+'" stroke-width="'+(cur?4:2)+'" stroke-linejoin="round" opacity="'+(past?.4:1)+'"><title>'+pad(i)+":00–"+pad(i+1)+":00 "+ST[c]+'</title></path>';
+    var cur=isToday&&Math.floor(nowMin/60)===i,past=isToday&&i*60+60<=nowMin,j,cj,mj;
+    for(j=0;j<2;j++){cj=a?a[i*2+j]:0;mj=a?COL[cj]:"#2e3438";
+      h+='<path d="'+seg24(i*2+j,184,122,48)+'" fill="'+mj+'" stroke="'+(cur&&Math.floor(nowMin/30)===i*2+j?"#e4e6e8":mj)+'" stroke-width="'+(cur&&Math.floor(nowMin/30)===i*2+j?4:2)+'" stroke-linejoin="round" opacity="'+(past?.4:1)+'"><title>'+hm(i*60+j*30)+"\u2013"+hm(i*60+j*30+30)+" "+ST[cj]+'</title></path>'}
     p=ptp(200,200,153,(i+.5)/24*6.283185-1.570796).split(" ");
-    h+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="14" fill="#0f1214" opacity=".28"/><text x="'+p[0]+'" y="'+(parseFloat(p[1])+5)+'" fill="#fff" font-size="15" font-weight="600" text-anchor="middle" opacity="'+(past?.6:1)+'">'+pad(i)+'</text>'}
+    h+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="17" fill="#0f1214" opacity=".32"/><text x="'+p[0]+'" y="'+(parseFloat(p[1])+7)+'" fill="#fff" font-size="21" font-weight="700" text-anchor="middle" opacity="'+(past?.6:1)+'">'+pad(i)+'</text>'}
   h+='<text x="200" y="168" fill="#e4e6e8" font-size="44" font-weight="600" text-anchor="middle">'+ds+'</text><text x="200" y="214" fill="#e4e6e8" font-size="34" font-weight="600" text-anchor="middle">Черга</text><text x="200" y="254" fill="#e4e6e8" font-size="34" font-weight="600" text-anchor="middle">'+q+'</text>';
   if(isToday&&st)h+='<circle cx="200" cy="282" r="6" fill="'+COL[st]+'"/><text x="200" y="306" fill="'+COL[st]+'" font-size="13" font-weight="700" text-anchor="middle">'+ST[st]+'</text>';
   return h+'</svg>'}
