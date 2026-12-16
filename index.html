@@ -182,7 +182,7 @@ select{min-width:0;width:100%;flex:1 1 100%}
 <p class="lead">Усі черги області на одному екрані. Світло зараз, години без світла й можливі відключення.</p>
 <div class="bar">
 <select id="reg" aria-label="Область"></select>
-<div class="days vw" id="vws" role="group" aria-label="Вигляд графіка"><button type="button" data-v="table" aria-pressed="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 10h18M9 10v10"/></svg>Таблиця</button><button type="button" data-v="ring" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg>Коло</button><button type="button" data-v="rings" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="7" cy="7" r="3"/><circle cx="17" cy="7" r="3"/><circle cx="7" cy="17" r="3"/><circle cx="17" cy="17" r="3"/></svg>Усі кола</button><button type="button" data-v="bars" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h10M4 12h16M4 18h7"/></svg>Смуги</button></div>
+<div class="days vw" id="vws" role="group" aria-label="Вигляд графіка"><button type="button" data-v="table" aria-pressed="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 10h18M9 10v10"/></svg>Таблиця</button><button type="button" data-v="ring" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg>Коло</button><button type="button" data-v="bars" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h10M4 12h16M4 18h7"/></svg>Смуги</button></div>
 <div class="days" role="group" aria-label="День"><button id="prev" type="button" aria-label="Попередній день">&#8592;</button><button id="d0" type="button" aria-pressed="true">Сьогодні</button><button id="d1" type="button" aria-pressed="false">Завтра</button><button id="next" type="button" aria-label="Наступний день">&#8594;</button></div>
 </div>
 <div class="geo" id="geo"><span id="geot"></span><button id="gy" type="button">Так</button><button id="gn" type="button">Ні</button></div>
@@ -266,7 +266,7 @@ function render(){
   if(tw&&cc&&tw.scrollWidth>tw.clientWidth)tw.scrollLeft=Math.max(0,cc.offsetLeft-tw.clientWidth/2+cc.offsetWidth/2)}
 
 var view="table",selQ="";try{view=localStorage.getItem("pt_view")||"table";selQ=localStorage.getItem("pt_q")||""}catch(e){}
-if(["table","ring","rings","bars"].indexOf(view)<0)view="table";
+if(["table","ring","bars"].indexOf(view)<0)view="table";
 function hm(m){return pad(Math.floor(m/60))+":"+pad(m%60)}
 function dur(m){var h=Math.floor(m/60),x=m%60;return(h?h+" год ":"")+(x||!h?x+" хв":"")}
 var ST={1:"Світло є",2:"Світла немає",3:"Можливе відключення",0:"Даних немає"};
