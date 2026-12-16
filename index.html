@@ -73,6 +73,42 @@ th.t{width:76px}
 .foot{margin-top:18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;font-size:13px;color:#a3a9ae}
 .foot button{min-height:40px;padding:0 18px;border-radius:12px;border:1px solid #3a4045;background:#1e2225;color:#e4e6e8;font:inherit;font-size:14px;cursor:pointer}
 .foot button:hover{border-color:var(--g)}
+.days.vw{margin-left:0}
+.days.vw button{padding:0 14px;display:inline-flex;align-items:center;gap:7px}
+.days.vw svg{flex:none}
+.vwbox{display:none}
+.qch{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.qch button{min-height:40px;padding:0 14px;border-radius:12px;border:1px solid #3a4045;background:#1e2225;color:#e4e6e8;font:inherit;font-size:14px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.qch button:hover{border-color:var(--g)}
+.qch button[aria-pressed=true]{background:#2a3036;border-color:var(--g)}
+.big{display:grid;grid-template-columns:minmax(280px,560px) 1fr;gap:28px;align-items:center;padding:24px;border:1px solid #2e3438;border-radius:24px;background:radial-gradient(120% 120% at 20% 0%,#23282c,#1a1d20)}
+.big svg{width:100%;height:auto;display:block}
+.bi{display:flex;flex-direction:column;gap:14px}
+.bi h2{margin:0;font-size:clamp(22px,3vw,32px);letter-spacing:-.5px}
+.bst{display:inline-flex;align-items:center;gap:10px;font-size:18px;font-weight:700}
+.bst i{width:12px;height:12px;border-radius:50%}
+.bi p{margin:0;color:#a3a9ae;font-size:15px}
+.bs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.bs div{padding:12px 14px;border-radius:14px;background:#1e2225;border:1px solid #2e3438}
+.bs small{display:block;color:#a3a9ae;font-size:12px}
+.bs b{font-size:22px}
+.rgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.rgc{padding:12px;border:1px solid #2e3438;border-radius:20px;background:radial-gradient(120% 120% at 20% 0%,#23282c,#1a1d20);cursor:pointer;text-align:center;color:inherit;font:inherit}
+.rgc:hover{border-color:var(--g)}
+.rgc svg{width:100%;height:auto;display:block}
+.rgc small{display:block;margin-top:6px;color:#a3a9ae;font-size:12px}
+.brs{border:1px solid #2e3438;border-radius:20px;background:#1a1d20;padding:16px 20px}
+.brx{display:grid;grid-template-columns:72px 1fr 130px;gap:14px;align-items:center;padding:7px 0}
+.brx b{display:flex;align-items:center;gap:8px;font-size:15px}
+.brb{position:relative;display:flex;gap:2px;height:30px}
+.brb i{flex:1 1 0;border-radius:4px}
+.brb u{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;background:#e4e6e8;border-radius:2px;text-decoration:none}
+.brt{font-size:13px;color:#a3a9ae;text-align:right}
+.brt em{font-style:normal;font-weight:700}
+.bax{display:grid;grid-template-columns:72px 1fr 130px;gap:14px;font-size:12px;color:#a3a9ae}
+.bax div{display:flex;justify-content:space-between}
+@media(max-width:900px){.big{grid-template-columns:1fr;padding:16px}}
+@media(max-width:640px){.days.vw button{flex:1 1 auto;padding:0 8px;font-size:14px}.brx,.bax{grid-template-columns:54px 1fr}.brt{display:none}.bax div:last-child{display:none}.rgs{grid-template-columns:repeat(2,1fr)}.bs b{font-size:18px}}
 .mir{margin-top:12px;text-align:center}.mir a{color:var(--g);text-decoration:underline;text-underline-offset:3px}
 .err{display:none;margin-top:14px;color:var(--o);font-size:14px}
 .note{margin-top:26px;color:#a3a9ae;font-size:13px;line-height:1.6}
@@ -129,12 +165,14 @@ select{min-width:0;width:100%;flex:1 1 100%}
 <p class="lead">Усі черги області на одному екрані. Світло зараз, години без світла й можливі відключення.</p>
 <div class="bar">
 <select id="reg" aria-label="Область"></select>
+<div class="days vw" id="vws" role="group" aria-label="Вигляд графіка"><button type="button" data-v="table" aria-pressed="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 10h18M9 10v10"/></svg>Таблиця</button><button type="button" data-v="ring" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg>Коло</button><button type="button" data-v="rings" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="7" cy="7" r="3"/><circle cx="17" cy="7" r="3"/><circle cx="7" cy="17" r="3"/><circle cx="17" cy="17" r="3"/></svg>Усі кола</button><button type="button" data-v="bars" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h10M4 12h16M4 18h7"/></svg>Смуги</button></div>
 <div class="days" role="group" aria-label="День"><button id="prev" type="button" aria-label="Попередній день">&#8592;</button><button id="d0" type="button" aria-pressed="true">Сьогодні</button><button id="d1" type="button" aria-pressed="false">Завтра</button><button id="next" type="button" aria-label="Наступний день">&#8594;</button></div>
 </div>
 <div class="geo" id="geo"><span id="geot"></span><button id="gy" type="button">Так</button><button id="gn" type="button">Ні</button></div>
 <div class="warn" id="warn">В області оголошені екстрені відключення: світло можуть вимкнути раніше за графік.</div>
 <div class="tw"><table id="tb"></table></div>
 <div class="ml" id="ml"></div>
+<div class="vwbox" id="vw"></div>
 <div class="legend"><span style="--c:#5ccf92">+ електроенергія є</span><span style="--c:#ea7173">− електроенергії немає</span><span style="--c:#eaa24f">? можливі відключення</span><span style="--c:#4a5157">минуле</span><span style="--c:#2e3438">немає даних</span></div>
 <div class="err" id="err"></div>
 <div class="foot"><span id="upd"></span><button id="rf" type="button">Оновити</button></div>
@@ -175,6 +213,8 @@ function fillRegions(){
   s.innerHTML=h;
   if(saved&&regs.some(function(r){return r.cpu===saved}))s.value=saved;
   render();if(!geoDone)geoStart()}
+
+
 function cnt(a,v){var n=0;for(var i=0;i<48;i++)if(a[i]===v)n++;return n/2}
 function render(){
   var r=curReg();if(!r)return;
@@ -203,8 +243,72 @@ function render(){
     ml+='</div>'});
   $("tb").innerHTML=h+'</tbody>';
   $("ml").innerHTML=ml+'<div class="mqa"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>';
+  renderView(r,qs,d,now,ch,isToday);
   var tw=document.querySelector(".tw"),cc=document.querySelector("#tb th.cur");
   if(tw&&cc&&tw.scrollWidth>tw.clientWidth)tw.scrollLeft=Math.max(0,cc.offsetLeft-tw.clientWidth/2+cc.offsetWidth/2)}
+
+var view="table",selQ="";try{view=localStorage.getItem("pt_view")||"table";selQ=localStorage.getItem("pt_q")||""}catch(e){}
+if(["table","ring","rings","bars"].indexOf(view)<0)view="table";
+function hm(m){return pad(Math.floor(m/60))+":"+pad(m%60)}
+function dur(m){var h=Math.floor(m/60),x=m%60;return(h?h+" год ":"")+(x||!h?x+" хв":"")}
+var ST={1:"Світло є",2:"Світла немає",3:"Можливе відключення",0:"Даних немає"};
+function ptp(cx,cy,r,a){return(cx+r*Math.cos(a)).toFixed(2)+" "+(cy+r*Math.sin(a)).toFixed(2)}
+function seg(i,R,r){
+  var g=0.014,a0=i/48*6.283185-1.570796+g,a1=(i+1)/48*6.283185-1.570796-g;
+  return"M"+ptp(200,200,R,a0)+"A"+R+" "+R+" 0 0 1 "+ptp(200,200,R,a1)+"L"+ptp(200,200,r,a1)+"A"+r+" "+r+" 0 0 0 "+ptp(200,200,r,a0)+"Z"}
+function ringSvg(q,a,st,nowMin,isToday,full){
+  var h='<svg viewBox="0 0 400 400" role="img" aria-label="Черга '+q+'"><circle cx="200" cy="200" r="176" fill="none" stroke="#2a2f33"/>',i;
+  if(a){for(i=0;i<48;i++){
+    var op=isToday&&i*30+30<=nowMin?.32:1;
+    h+='<path d="'+seg(i,166,120)+'" fill="'+COL[a[i]]+'" stroke="'+COL[a[i]]+'" stroke-width="3" stroke-linejoin="round" opacity="'+op+'"><title>'+hm(i*30)+"–"+hm(i*30+30)+" "+ST[a[i]]+'</title></path>'}}
+  else h+='<circle cx="200" cy="200" r="143" fill="none" stroke="#2e3438" stroke-width="46"/>';
+  if(full){for(i=0;i<8;i++){var an=i/8*6.283185-1.570796;
+    h+='<text x="'+ptp(200,200,186,an).split(" ")[0]+'" y="'+(parseFloat(ptp(200,200,186,an).split(" ")[1])+4)+'" fill="#a3a9ae" font-size="12" text-anchor="middle">'+pad(i*3)+'</text>'}}
+  if(isToday){var an2=nowMin/1440*6.283185-1.570796;
+    h+='<line x1="'+ptp(200,200,112,an2).split(" ")[0]+'" y1="'+ptp(200,200,112,an2).split(" ")[1]+'" x2="'+ptp(200,200,172,an2).split(" ")[0]+'" y2="'+ptp(200,200,172,an2).split(" ")[1]+'" stroke="#e4e6e8" stroke-width="3" stroke-linecap="round"/><circle cx="'+ptp(200,200,143,an2).split(" ")[0]+'" cy="'+ptp(200,200,143,an2).split(" ")[1]+'" r="8" fill="#e4e6e8" stroke="#15181a" stroke-width="3"/>'}
+  h+='<text x="200" y="'+(full?196:214)+'" fill="#e4e6e8" font-size="'+(full?44:60)+'" font-weight="800" text-anchor="middle">'+q+'</text>';
+  if(full)h+='<circle cx="'+(200-4*ST[st].length)+'" cy="224" r="6" fill="'+COL[st]+'"/><text x="'+(200+8)+'" y="229" fill="'+COL[st]+'" font-size="16" font-weight="700" text-anchor="middle">'+ST[st]+'</text>';
+  return h+'</svg>'}
+function qinfo(r,q,d,now,ch){
+  var a=slots(findDay(r.schedule[q],d)),na=slots(findDay(r.schedule[q],now)),cur=now.getHours()*2+(now.getMinutes()>=30?1:0),st=na?na[cur]:0;
+  return{a:a,st:st,cur:cur}}
+function nextInfo(a,cur,isToday){
+  if(!a)return"";var from=isToday?cur:0,v=a[from],j;
+  for(j=from+1;j<48;j++)if(a[j]!==v)break;
+  if(!isToday)return"";
+  if(j>=48)return"до кінця доби";
+  return"до "+hm(j*30)+" · ще "+dur(j*30-(new Date().getHours()*60+new Date().getMinutes()))+" · далі: "+ST[a[j]].toLowerCase()}
+function renderView(r,qs,d,now,ch,isToday){
+  var tw=document.querySelector(".tw"),ml=$("ml"),vw=$("vw"),b=$("vws").querySelectorAll("button"),i;
+  for(i=0;i<b.length;i++)b[i].setAttribute("aria-pressed",b[i].getAttribute("data-v")===view);
+  if(view==="table"){tw.style.display="";ml.style.display="";vw.style.display="none";vw.innerHTML="";return}
+  tw.style.display="none";ml.style.display="none";vw.style.display="block";
+  var nm=now.getHours()*60+now.getMinutes(),h="";
+  if(view==="ring"){
+    if(qs.indexOf(selQ)<0)selQ=qs[0];
+    h+='<div class="qch">';
+    qs.forEach(function(q){var f=qinfo(r,q,d,now,ch);h+='<button type="button" data-q="'+q+'" aria-pressed="'+(q===selQ)+'"><i class="dot" style="background:'+COL[f.st]+'"></i>'+q+'</button>'});
+    h+='</div>';
+    var f=qinfo(r,selQ,d,now,ch),a=f.a;
+    h+='<div class="big">'+ringSvg(selQ,a,f.st,nm,isToday,true)+'<div class="bi"><h2>Черга '+selQ+'</h2>';
+    if(isToday)h+='<div class="bst"><i style="background:'+COL[f.st]+'"></i>'+ST[f.st]+'</div><p>'+nextInfo(a,f.cur,true)+'</p>';
+    if(a)h+='<div class="bs"><div><small>Світло є</small><b style="color:#5ccf92">'+cnt(a,1)+' год</b></div><div><small>Немає</small><b style="color:#ea7173">'+cnt(a,2)+' год</b></div><div><small>Можливо</small><b style="color:#eaa24f">'+cnt(a,3)+' год</b></div></div>';
+    else h+='<p>Даних на цей день ще немає.</p>';
+    h+='</div></div>'}
+  else if(view==="rings"){
+    h+='<div class="rgs">';
+    qs.forEach(function(q){var f=qinfo(r,q,d,now,ch);
+      h+='<button type="button" class="rgc" data-q="'+q+'">'+ringSvg(q,f.a,f.st,nm,isToday,false)+'<small>'+(f.a?'<span style="color:#5ccf92">'+cnt(f.a,1)+'</span> · <span style="color:#ea7173">'+cnt(f.a,2)+'</span> · <span style="color:#eaa24f">'+cnt(f.a,3)+'</span>':'даних немає')+'</small></button>'});
+    h+='</div>'}
+  else{
+    h+='<div class="brs"><div class="bax"><span></span><div><span>00</span><span>03</span><span>06</span><span>09</span><span>12</span><span>15</span><span>18</span><span>21</span><span>24</span></div><span></span></div>';
+    qs.forEach(function(q){var f=qinfo(r,q,d,now,ch),a=f.a;
+      h+='<div class="brx"><b><i class="dot" style="background:'+COL[f.st]+'"></i>'+q+'</b>';
+      if(a){h+='<div class="brb">';for(i=0;i<48;i++)h+='<i style="background:'+COL[a[i]]+(isToday&&i*30+30<=nm?';opacity:.32':'')+'"></i>';if(isToday)h+='<u style="left:'+(nm/14.4).toFixed(2)+'%"></u>';h+='</div><div class="brt"><em style="color:#5ccf92">'+cnt(a,1)+'</em> · <em style="color:#ea7173">'+cnt(a,2)+'</em> · <em style="color:#eaa24f">'+cnt(a,3)+'</em></div>'}
+      else h+='<div class="brt" style="text-align:left">даних ще немає</div><div></div>';
+      h+='</div>'});
+    h+='</div>'}
+  vw.innerHTML=h}
 function get(i){return fetch(URLS[i],{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){
   if(j&&typeof j.body==="string")j=JSON.parse(j.body);
   var ok=(j.regions||[]).filter(function(r){return r.schedule&&Object.keys(r.schedule).length});
@@ -241,7 +345,10 @@ function load(){
     $("upd").textContent="знімок даних від "+pad(d.getDate())+"."+pad(d.getMonth()+1)+", "+pad(d.getHours())+":"+pad(d.getMinutes());
     e.textContent="Живе оновлення тут недоступне: показано збережений знімок графіка.";e.style.display="block";
   }).then(function(){$("rf").disabled=false;$("rf").textContent="Оновити"})}
+$("vws").onclick=function(e){var b=e.target.closest("button");if(!b)return;view=b.getAttribute("data-v");try{localStorage.setItem("pt_view",view)}catch(x){}render()};
+$("vw").onclick=function(e){var b=e.target.closest("button[data-q]");if(!b)return;selQ=b.getAttribute("data-q");try{localStorage.setItem("pt_q",selQ)}catch(x){}if(view==="rings"){view="ring";try{localStorage.setItem("pt_view",view)}catch(x){}}render()};
 $("reg").onchange=function(){try{localStorage.setItem("pt_reg",$("reg").value)}catch(e){}render()};
+
 $("d0").onclick=$("prev").onclick=function(){day=0;render()};
 $("d1").onclick=$("next").onclick=function(){day=1;render()};
 $("rf").onclick=load;
