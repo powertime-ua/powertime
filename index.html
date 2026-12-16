@@ -220,6 +220,7 @@ function slots(dobj){
   if(!dobj)return null;var a=[],i;for(i=0;i<48;i++)a.push(0);
   Object.keys(dobj).forEach(function(k){var m=/^(\d{1,2}):(\d{2})/.exec(k);if(!m)return;
     var x=Math.floor((parseInt(m[1],10)*60+parseInt(m[2],10))/30);if(x>=0&&x<48)a[x]=Number(dobj[k])||0});
+  for(i=0;i<24;i++){var p=a[i*2],q=a[i*2+1];if(p!==q){if(p===2&&q===1)a[i*2]=3;else if(q===2&&p===1)a[i*2+1]=3}}
   return a}
 function curReg(){var v=$("reg").value;for(var i=0;i<regs.length;i++)if(regs[i].cpu===v)return regs[i];return regs[0]}
 function qsort(a,b){return parseFloat(a)-parseFloat(b)||(a<b?-1:1)}
