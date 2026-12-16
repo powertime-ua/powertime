@@ -1,0 +1,7 @@
+{
+ "version": "1.1.1",
+ "url": "https://powertime.pages.dev/PowerTime.exe",
+ "sha256": "1c616a9dfb1ffc8e87b8ca0aceeceeffd69536eb5ba83696b71c4557006ecc3e",
+ "notes": "Додано: нагадування за 5 хв до відключення (можна вимкнути в меню); повідомлення про скасування, перенесення або нове відключення; вікно оновлення додатку; віджет сам повідомляє про нову версію. Змінено: вікна команд меню виходять на передній план; виправлено версію файлу в інсталяторі.",
+ "notes_en": "Added: a reminder 5 minutes before an outage (can be turned off in the menu); notices when an outage is cancelled, moved or newly added; the app update window; the widget now announces new versions by itself. Changed: windows opened from the menu come to the front; fixed the file version shown in the installer."
+}
