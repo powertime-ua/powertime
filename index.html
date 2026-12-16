@@ -99,6 +99,16 @@ th.t{width:76px}
 .pgc svg{width:100%;height:auto;display:block}
 .pgc.hl{border-color:var(--g)}
 .pgc small{display:block;margin-top:6px;text-align:center;color:#a3a9ae;font-size:13px}
+.pga{margin-left:auto;position:relative}
+.pga summary{list-style:none;width:44px;height:44px;border-radius:12px;border:1px solid #3a4045;background:#1e2225;color:#e4e6e8;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.pga summary::-webkit-details-marker{display:none}
+.pga summary:hover,.pga[open] summary{border-color:var(--g);color:var(--g)}
+.pgm{position:absolute;right:0;top:50px;z-index:5;min-width:190px;padding:6px;border-radius:14px;border:1px solid #3a4045;background:#1e2225;box-shadow:0 12px 30px rgba(0,0,0,.45);display:flex;flex-direction:column;gap:4px}
+.pgm button{min-height:40px;padding:0 12px;border-radius:9px;border:0;background:none;color:#e4e6e8;font:inherit;font-size:14px;font-weight:600;text-align:left;cursor:pointer}
+.pgm button:hover{background:#2a3036}
+.pgd{display:flex;justify-content:center;gap:8px;margin-top:10px}
+.pgd button{min-height:36px;padding:0 16px;border-radius:10px;border:1px solid #3a4045;background:#1e2225;color:#e4e6e8;font:inherit;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.pgd button:hover{border-color:var(--g)}
 .rgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
 .rgc{padding:12px;border:1px solid #2e3438;border-radius:20px;background:radial-gradient(120% 120% at 20% 0%,#23282c,#1a1d20);cursor:pointer;text-align:center;color:inherit;font:inherit}
 .rgc:hover{border-color:var(--g)}
@@ -276,6 +286,7 @@ function ringSvg(q,a,st,nowMin,isToday,full){
   h+='<text x="200" y="'+(full?196:214)+'" fill="#e4e6e8" font-size="'+(full?44:60)+'" font-weight="800" text-anchor="middle">'+q+'</text>';
   if(full)h+='<circle cx="'+(200-4*ST[st].length)+'" cy="224" r="6" fill="'+COL[st]+'"/><text x="'+(200+8)+'" y="229" fill="'+COL[st]+'" font-size="16" font-weight="700" text-anchor="middle">'+ST[st]+'</text>';
   return h+'</svg>'}
+var EXP=null;
 function seg24(i,R,r){
   var g=0.016,a0=i/24*6.283185-1.570796+g,a1=(i+1)/24*6.283185-1.570796-g;
   return"M"+ptp(200,200,R,a0)+"A"+R+" "+R+" 0 0 1 "+ptp(200,200,R,a1)+"L"+ptp(200,200,r,a1)+"A"+r+" "+r+" 0 0 0 "+ptp(200,200,r,a0)+"Z"}
@@ -291,6 +302,33 @@ function posterSvg(q,a,st,nowMin,isToday,ds){
   h+='<text x="200" y="168" fill="#e4e6e8" font-size="44" font-weight="600" text-anchor="middle">'+ds+'</text><text x="200" y="214" fill="#e4e6e8" font-size="34" font-weight="600" text-anchor="middle">Черга</text><text x="200" y="254" fill="#e4e6e8" font-size="34" font-weight="600" text-anchor="middle">'+q+'</text>';
   if(isToday&&st)h+='<circle cx="200" cy="282" r="6" fill="'+COL[st]+'"/><text x="200" y="306" fill="'+COL[st]+'" font-size="13" font-weight="700" text-anchor="middle">'+ST[st]+'</text>';
   return h+'</svg>'}
+function ringInner(q,a){return posterSvg(q,a,0,0,false,EXP.ds).replace(/^<svg[^>]*>/,"").replace(/<\/svg>$/,"").replace(/<title>[^<]*<\/title>/g,"")}
+function saveSvg(svg,W,H,name,fmt){
+  var img=new Image();
+  img.onload=function(){
+    var c=document.createElement("canvas");c.width=W;c.height=H;
+    var x=c.getContext("2d");x.fillStyle="#2d3033";x.fillRect(0,0,W,H);x.drawImage(img,0,0);
+    c.toBlob(function(b){
+      if(!b)return;
+      var u=URL.createObjectURL(b),l=document.createElement("a");
+      l.href=u;l.download=name+"."+(fmt==="jpg"?"jpg":"png");
+      document.body.appendChild(l);l.click();l.remove();
+      setTimeout(function(){URL.revokeObjectURL(u)},4000)
+    },fmt==="jpg"?"image/jpeg":"image/png",0.95)};
+  img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg)}
+function legendSvg(y,W){
+  return'<rect x="40" y="'+y+'" width="330" height="56" rx="6" fill="'+COL[1]+'"/><text x="62" y="'+(y+40)+'" fill="#fff" font-size="38">Світло є</text><rect x="390" y="'+y+'" width="410" height="56" rx="6" fill="'+COL[2]+'"/><text x="412" y="'+(y+40)+'" fill="#fff" font-size="38">Світла немає</text><rect x="820" y="'+y+'" width="560" height="56" rx="6" fill="'+COL[3]+'"/><text x="842" y="'+(y+40)+'" fill="#fff" font-size="38">Можливе відключення</text><text x="'+(W-40)+'" y="'+(y+40)+'" fill="#9aa1a6" font-size="30" text-anchor="end">POWER TIME</text>'}
+function exportImg(q,fmt){
+  if(!EXP)return;
+  var reg=EXP.reg.replace(/&/g,"&amp;").replace(/</g,"&lt;"),svg;
+  if(q==="all"){
+    var ks=Object.keys(EXP.a),n=ks.length,cols=n<=3?n:n<=4?2:n<=6?3:4,rows=Math.ceil(n/cols),cell=600,W=cols*cell+80,hh=210,H=hh+rows*cell+40+56+50;
+    svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" font-family="Segoe UI,Arial,sans-serif"><rect width="'+W+'" height="'+H+'" fill="#2d3033"/><rect x="40" y="40" width="'+(W-80)+'" height="130" rx="14" fill="#ea7173"/><text x="'+(W/2)+'" y="125" fill="#fff" font-size="64" text-anchor="middle">Графік світла для '+reg+' · '+EXP.ds+'</text>';
+    ks.forEach(function(k,i){svg+='<g transform="translate('+(40+(i%cols)*cell)+','+(hh+Math.floor(i/cols)*cell)+') scale(1.5)">'+ringInner(k,EXP.a[k])+'</g>'});
+    svg+=legendSvg(H-96,W)+'</svg>';
+    saveSvg(svg,W,H,"powertime-"+EXP.ds,fmt);return}
+  svg='<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350" font-family="Segoe UI,Arial,sans-serif"><rect width="1080" height="1350" fill="#2d3033"/><rect x="40" y="40" width="1000" height="170" rx="14" fill="#ea7173"/><text x="540" y="115" fill="#fff" font-size="54" text-anchor="middle">Графік світла для</text><text x="540" y="182" fill="#fff" font-size="54" text-anchor="middle">'+reg+'</text><g transform="translate(90,250) scale(2.25)">'+ringInner(q,EXP.a[q])+'</g><rect x="40" y="1190" width="330" height="56" rx="6" fill="'+COL[1]+'"/><text x="62" y="1230" fill="#fff" font-size="38">Світло є</text><rect x="40" y="1256" width="410" height="56" rx="6" fill="'+COL[2]+'"/><text x="62" y="1296" fill="#fff" font-size="38">Світла немає</text><rect x="470" y="1256" width="560" height="56" rx="6" fill="'+COL[3]+'"/><text x="492" y="1296" fill="#fff" font-size="38">Можливе відключення</text><text x="1040" y="1230" fill="#9aa1a6" font-size="30" text-anchor="end">POWER TIME</text></svg>';
+  saveSvg(svg,1080,1350,"powertime-"+q+"-"+EXP.ds,fmt)}
 function qinfo(r,q,d,now,ch){
   var a=slots(findDay(r.schedule[q],d)),na=slots(findDay(r.schedule[q],now)),cur=now.getHours()*2+(now.getMinutes()>=30?1:0),st=na?na[cur]:0;
   return{a:a,st:st,cur:cur}}
@@ -308,9 +346,10 @@ function renderView(r,qs,d,now,ch,isToday){
   var nm=now.getHours()*60+now.getMinutes(),h="";
   if(view==="ring"){
     var ds=pad(d.getDate())+"."+pad(d.getMonth()+1);
-    h+='<div class="pgl"><span style="background:'+COL[1]+'">Світло є</span><span style="background:'+COL[2]+'">Світла немає</span><span style="background:'+COL[3]+'">Можливе відключення</span></div><div class="pgs">';
+    h+='<div class="pgl"><span style="background:'+COL[1]+'">Світло є</span><span style="background:'+COL[2]+'">Світла немає</span><span style="background:'+COL[3]+'">Можливе відключення</span><details class="pga"><summary title="Завантажити всі кола одним фото" aria-label="Завантажити всі кола одним фото"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></summary><div class="pgm"><button type="button" data-dl="all|png">Усі кола · PNG</button><button type="button" data-dl="all|jpg">Усі кола · JPG</button></div></details></div><div class="pgs">';
     qs.forEach(function(q){var f=qinfo(r,q,d,now,ch);
-      h+='<div class="pgc" id="pq-'+q+'">'+posterSvg(q,f.a,f.st,nm,isToday,ds)+'<small>'+(f.a?'<span style="color:#5ccf92">'+cnt(f.a,1)+'</span> · <span style="color:#ea7173">'+cnt(f.a,2)+'</span> · <span style="color:#eaa24f">'+cnt(f.a,3)+'</span> год':'даних на цей день ще немає')+'</small></div>'});
+      h+='<div class="pgc" id="pq-'+q+'">'+posterSvg(q,f.a,f.st,nm,isToday,ds)+'<small>'+(f.a?'<span style="color:#5ccf92">'+cnt(f.a,1)+'</span> · <span style="color:#ea7173">'+cnt(f.a,2)+'</span> · <span style="color:#eaa24f">'+cnt(f.a,3)+'</span> год':'даних на цей день ще немає')+'</small><div class="pgd"><button type="button" data-dl="'+q+'|png"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>PNG</button><button type="button" data-dl="'+q+'|jpg"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>JPG</button></div></div>'});
+    EXP={reg:r.name_ua,ds:ds,a:{}};qs.forEach(function(q){EXP.a[q]=qinfo(r,q,d,now,ch).a});
     h+='</div>'}
   else if(view==="rings"){
     h+='<div class="rgs">';
@@ -363,7 +402,7 @@ function load(){
     e.textContent="Живе оновлення тут недоступне: показано збережений знімок графіка.";e.style.display="block";
   }).then(function(){$("rf").disabled=false;$("rf").textContent="Оновити"})}
 $("vws").onclick=function(e){var b=e.target.closest("button");if(!b)return;view=b.getAttribute("data-v");try{localStorage.setItem("pt_view",view)}catch(x){}render()};
-$("vw").onclick=function(e){var b=e.target.closest("button[data-q]");if(!b)return;selQ=b.getAttribute("data-q");try{localStorage.setItem("pt_q",selQ)}catch(x){}if(view==="rings"){view="ring";try{localStorage.setItem("pt_view",view)}catch(x){}}render();var el=$("pq-"+selQ);if(el){el.classList.add("hl");el.scrollIntoView({block:"center"})}};
+$("vw").onclick=function(e){var dl=e.target.closest("button[data-dl]");if(dl){var p=dl.getAttribute("data-dl").split("|");exportImg(p[0],p[1]);var dd=$("vw").querySelector("details.pga");if(dd)dd.removeAttribute("open");return}var b=e.target.closest("button[data-q]");if(!b)return;selQ=b.getAttribute("data-q");try{localStorage.setItem("pt_q",selQ)}catch(x){}if(view==="rings"){view="ring";try{localStorage.setItem("pt_view",view)}catch(x){}}render();var el=$("pq-"+selQ);if(el){el.classList.add("hl");el.scrollIntoView({block:"center"})}};
 $("reg").onchange=function(){try{localStorage.setItem("pt_reg",$("reg").value)}catch(e){}render()};
 
 $("d0").onclick=$("prev").onclick=function(){day=0;render()};
