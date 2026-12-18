@@ -1,0 +1,23 @@
+{
+ "version": "1.1.4",
+ "url": "https://powertime.pages.dev/PowerTime.exe",
+ "sha256": "c363936232f61ca7f718892df87557944552a0d881a0832ed73e29f54675f35f",
+ "fixes": [
+  "Прибрано «можливі відключення» з графіка: тепер лише світло є або немає",
+  "Позначка поточного часу й таймер більше не відстають від реального часу"
+ ],
+ "added": [
+  "Графік відстежується в реальному часі: дані оновлюються щохвилини, позначка рухається щосекунди",
+  "Нове оформлення вікон оновлення, вимкнення ПК та статистики відключень у стилі віджета",
+  "У вікні оновлення тепер видно, що виправлено й що додано"
+ ],
+ "fixes_en": [
+  "Removed \"possible outages\" from the chart: now only power on or off",
+  "The current-time marker and timer no longer lag behind real time"
+ ],
+ "added_en": [
+  "The chart is tracked in real time: data refreshes every minute, the marker moves every second",
+  "New look for the update, PC shutdown and outage statistics windows, matching the widget",
+  "The update window now shows what was fixed and what was added"
+ ]
+}

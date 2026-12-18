@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://powertime.pages.dev/sitemap.xml
