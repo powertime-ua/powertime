@@ -12,6 +12,4 @@
   і закомітьте `version.json`.
 - Номер версії в `version.json` має збігатися з `AppVersion` у `config/params.txt` нової збірки, інакше програма пропонуватиме оновлення знову.
 
-## Запуск на своєму ПК (без GitHub)
-1. `update_api.bat` — збирає графіки з svitlo.live у папку `api\` (PowerShell, Python не потрібен). У кінці: «готово, областей: N».
-2. `run_site.bat` — відкриває сайт на http://localhost:8080 (PowerShell, Python не потрібен; просто двічі клікнути `index.html` не вийде: браузер блокує завантаження даних з файлу).
+
