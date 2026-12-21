@@ -1,33 +1,31 @@
 {
   "stable": {
-    "version": "1.0",
-    "type": "Звичайне",
-    "size": "",
-    "url": "",
-    "sha256": "",
-    "added": [],
-    "improved": [],
-    "fixes": []
-  },
-  "beta": {
     "version": "1.1",
     "type": "Звичайне",
     "size": "",
     "url": "",
     "sha256": "",
-    "added": [
-      "Новорічний настрій: сніжок і гірлянда"
-    ],
+    "added": ["Новорічний настрій: сніжок і гірлянда"],
     "improved": [],
     "fixes": []
   },
-  "nightly": {
-    "version": "1.0",
+  "beta": {
+    "version": "1.2",
     "type": "Звичайне",
     "size": "",
     "url": "",
     "sha256": "",
-    "added": [],
+    "added": ["Тестове оновлення бета-каналу"],
+    "improved": [],
+    "fixes": []
+  },
+  "nightly": {
+    "version": "1.2",
+    "type": "Звичайне",
+    "size": "",
+    "url": "",
+    "sha256": "",
+    "added": ["Тестове оновлення бета-каналу"],
     "improved": [],
     "fixes": []
   }
