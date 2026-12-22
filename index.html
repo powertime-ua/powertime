@@ -154,8 +154,8 @@ const CFG = {
   API_REGION:  "api/{region}.json",
   REFRESH_MS: 5 * 60 * 1000,      // оновлення кожні 5 хв
   TZ: "Europe/Kiev",
-  DOWNLOAD_EXE: "",               // посилання на інсталятор; порожньо = «тимчасово недоступно»
-  DOWNLOAD_ZIP: ""                // посилання на .zip
+  DOWNLOAD_EXE: "download/POWER-TIME-1.0-Setup.exe",               // посилання на інсталятор; порожньо = «тимчасово недоступно»
+  DOWNLOAD_ZIP: "download/POWER-TIME-1.0.zip"              // посилання на .zip
 };
 
 const $ = s => document.querySelector(s);
@@ -174,7 +174,7 @@ function setupDownloads(){
   [["#dlTop",CFG.DOWNLOAD_EXE],["#dlExe",CFG.DOWNLOAD_EXE],["#dlZip",CFG.DOWNLOAD_ZIP]].forEach(([s,u])=>{
     const a=$(s); if(u){a.href=u;a.removeAttribute("aria-disabled");}
   });
-  if(CFG.DOWNLOAD_EXE){ $("#dlNote").textContent="Інсталятор для Windows 10 (x86, x64) і Windows 11 (x64). Версія без встановлення (.zip) потребує .NET Framework 4.0 або новішого."; }
+  if(CFG.DOWNLOAD_EXE){ $("#dlNote").textContent="Бета-версія для Windows 10 і 11 (64-біт). Файли без цифрового підпису, тому Windows може показати попередження."; }
 }
 
 /* Формат даних: "1" світло є, "0" немає, "-" немає даних.
